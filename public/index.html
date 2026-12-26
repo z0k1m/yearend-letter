@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>새해에 건네는 연말 편지함</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0c0f16;
+      --bg-card: #141923;
+      --paper: #f6f0e4;
+      --ink-dark: #221f1d;
+      --ink-muted: #6c655d;
+      --text-light: #ede9e0;
+      --text-dim: #989184;
+      --accent: #d8b279;
+      --line: rgba(237, 233, 224, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(216, 178, 121, 0.09), transparent 38%),
+        radial-gradient(circle at 84% 82%, rgba(116, 142, 196, 0.08), transparent 42%),
+        var(--bg-night);
+      color: var(--text-light);
+      font-family: 'Nanum Myeongjo', serif;
+      line-height: 1.75;
+      padding: 52px 20px 88px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff7e6;
+      opacity: 0.35;
+      animation: twinkle var(--d, 4s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.15; transform: scale(0.9); }
+      to { opacity: 0.65; transform: scale(1.15); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .en-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+    }
+
+    /* 작성 편지지 */
+    .letter-form-card {
+      background: var(--paper);
+      color: var(--ink-dark);
+      border-radius: 6px;
+      padding: 34px 30px;
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      margin-bottom: 52px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(34, 31, 29, 0.2);
+      border-radius: 4px;
+      padding: 11px 14px;
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .letter-form-card input,
+    .letter-form-card textarea {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--ink-dark);
+    }
+
+    .letter-form-card input:focus,
+    .letter-form-card textarea:focus {
+      border-color: #8b6938;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    textarea {
+      min-height: 175px;
+      resize: vertical;
+      line-height: 1.9;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      color: #5a4629;
+      min-height: 1.4em;
+    }
+
+    .btn-gold {
+      background: var(--bg-card);
+      color: var(--paper);
+      border: none;
+      border-radius: 4px;
+      padding: 11px 24px;
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-gold:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* 소유자 열람 섹션 */
+    .vault-section {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 28px 26px;
+    }
+
+    .vault-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vault-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .vault-badge {
+      font-size: 0.82rem;
+      color: var(--accent);
+      border: 1px solid rgba(216, 178, 121, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lock-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .lock-box input {
+      max-width: 210px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+      border-color: var(--line);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid rgba(237, 233, 224, 0.25);
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lock-notice {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    .countdown-text {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .letters-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stored-card {
+      background: var(--paper);
+      color: var(--ink-dark);
+      border-radius: 5px;
+      padding: 22px 24px;
+    }
+
+    .stored-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(34, 31, 29, 0.12);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .sender-name {
+      font-weight: 700;
+      color: var(--ink-dark);
+      font-size: 1rem;
+    }
+
+    .stored-body {
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+      line-height: 1.85;
+    }
+
+    .btn-del {
+      background: transparent;
+      color: #8c3838;
+      border: 1px solid rgba(140, 56, 56, 0.3);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .pw-change-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pw-change-row input {
+      max-width: 180px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+      border-color: var(--line);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 520px) {
+      .letter-form-card, .vault-section, .stored-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="wrap">
+    <header>
+      <span class="en-sub">Letters for the New Year</span>
+      <h1>새해에 열리는 연말 편지함</h1>
+      <p class="lead">남겨주신 편지는 새해가 된 뒤 소유자만 열어볼 수 있습니다.</p>
+    </header>
+
+    <!-- 누구나 작성하는 편지지 -->
+    <section class="letter-form-card">
+      <div class="field">
+        <label for="senderName">보내는 사람 이름</label>
+        <input type="text" id="senderName" placeholder="이름 또는 닉네임을 적어주세요" maxlength="30" />
+      </div>
+
+      <div class="field">
+        <label for="letterContent">편지 내용</label>
+        <textarea id="letterContent" placeholder="전하고 싶은 연말 인사나 새해 메시지를 남겨주세요."></textarea>
+      </div>
+
+      <div class="form-footer">
+        <span class="status-msg" id="formStatus"></span>
+        <button type="button" class="btn-gold" id="sendBtn">편지 보내기</button>
+      </div>
+    </section>
+
+    <!-- 새해 이후 소유자 전용 열람함 -->
+    <section class="vault-section">
+      <div class="vault-top">
+        <h2 class="vault-title">소유자 편지함</h2>
+        <span class="vault-badge" id="vaultBadge">새해 오픈 대기 중</span>
+      </div>
+
+      <div id="vaultBody"></div>
+    </section>
+  </div>
+
+  <script>
+    // 새해 오픈 기준 시각 (필요에 따라 연도/날짜 수정)
+    const UNLOCK_AT = new Date("2027-01-01T00:00:00+09:00").getTime();
+    const PW_STORAGE_KEY = "yearend_owner_pw_v1";
+    let currentOwnerPw = localStorage.getItem(PW_STORAGE_KEY) || "1234";
+    let unlockedLetters = null;
+
+    // 배경 별
+    const starsEl = document.getElementById("stars");
+    for (let i = 0; i < 34; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      const size = (Math.random() * 2.2 + 1).toFixed(1) + "px";
+      s.style.width = size;
+      s.style.height = size;
+      s.style.left = (Math.random() * 100).toFixed(1) + "%";
+      s.style.top = (Math.random() * 100).toFixed(1) + "%";
+      s.style.setProperty("--d", (Math.random() * 4 + 3).toFixed(1) + "s");
+      starsEl.appendChild(s);
+    }
+
+    function isNewYearReached() {
+      return Date.now() >= UNLOCK_AT;
+    }
+
+    function formatRemaining(ms) {
+      if (ms <= 0) return "00일 00:00:00";
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${days}일 ${hrs}:${mins}:${secs}`;
+    }
+
+    // 편지 제출 (누구나 가능)
+    document.getElementById("sendBtn").addEventListener("click", async () => {
+      const senderName = document.getElementById("senderName").value.trim();
+      const content = document.getElementById("letterContent").value.trim();
+      const statusEl = document.getElementById("formStatus");
+
+      if (!senderName || !content) {
+        statusEl.textContent = "보내는 사람 이름과 편지 내용을 모두 입력해 주세요.";
+        return;
+      }
+
+      statusEl.textContent = "편지를 봉인하는 중...";
+
+      const res = await fetch("/api/letters", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senderName, content })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        statusEl.textContent = "편지가 안전하게 보관되었습니다. 새해에 열릴 예정입니다.";
+        document.getElementById("senderName").value = "";
+        document.getElementById("letterContent").value = "";
+      } else {
+        statusEl.textContent = data.error || "편지 저장에 실패했습니다.";
+      }
+    });
+
+    async function fetchLettersWithPw(pw) {
+      const res = await fetch(`/api/letters?pw=${encodeURIComponent(pw)}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { ok: false, message: data.message || "열람할 수 없습니다." };
+      }
+      return { ok: true, letters: data.letters || [] };
+    }
+
+    async function deleteLetter(id) {
+      if (!confirm("이 편지를 삭제할까요?")) return;
+      const res = await fetch("/api/letters", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, pw: currentOwnerPw })
+      });
+      if (res.ok) {
+        const result = await fetchLettersWithPw(currentOwnerPw);
+        if (result.ok) {
+          unlockedLetters = result.letters;
+          renderVault();
+        }
+      } else {
+        alert("삭제에 실패했습니다.");
+      }
+    }
+
+    function renderVault() {
+      const badge = document.getElementById("vaultBadge");
+      const body = document.getElementById("vaultBody");
+
+      if (!isNewYearReached()) {
+        badge.textContent = "새해 오픈 전 비공개";
+        body.innerHTML = `
+          <p class="lock-notice">아직 새해가 되지 않아 소유자를 포함한 누구도 편지 목록을 볼 수 없습니다.</p>
+          <div class="countdown-text" id="countdownDisplay">오픈까지 ${formatRemaining(UNLOCK_AT - Date.now())}</div>
+        `;
+        return;
+      }
+
+      badge.textContent = "새해 오픈됨 · 소유자 전용";
+
+      if (unlockedLetters === null) {
+        body.innerHTML = `
+          <p class="lock-notice">새해가 되었습니다. 소유자 비밀번호(기본 1234)를 입력해 편지를 확인하세요.</p>
+          <div class="lock-box">
+            <input type="password" id="ownerPwInput" placeholder="비밀번호 입력" />
+            <button type="button" class="btn-outline" id="unlockBtn">편지함 열기</button>
+          </div>
+          <p class="status-msg" style="color:#d8b279; margin-top:10px;" id="authMsg"></p>
+        `;
+
+        document.getElementById("unlockBtn").addEventListener("click", async () => {
+          const inputPw = document.getElementById("ownerPwInput").value;
+          const result = await fetchLettersWithPw(inputPw);
+          if (result.ok) {
+            currentOwnerPw = inputPw;
+            localStorage.setItem(PW_STORAGE_KEY, currentOwnerPw);
+            unlockedLetters = result.letters;
+            renderVault();
+          } else {
+            document.getElementById("authMsg").textContent = result.message;
+          }
+        });
+        return;
+      }
+
+      // 열람 성공 상태
+      const listHtml = unlockedLetters.length
+        ? unlockedLetters.map((item) => `
+            <article class="stored-card">
+              <div class="stored-meta">
+                <span class="sender-name">From. ${escapeHtml(item.sender_name)}</span>
+                <span>${escapeHtml(item.created_at || "")}</span>
+                <button type="button" class="btn-del" onclick="deleteLetter(${item.id})">삭제</button>
+              </div>
+              <div class="stored-body">${escapeHtml(item.content)}</div>
+            </article>
+          `).join("")
+        : `<p class="lock-notice">아직 도착한 편지가 없습니다.</p>`;
+
+      body.innerHTML = `
+        <div class="letters-list">${listHtml}</div>
+        <div class="pw-change-row">
+          <span class="lock-notice" style="font-size:0.84rem;">소유자 비밀번호 변경:</span>
+          <input type="password" id="newPwInput" placeholder="새 비밀번호" />
+          <button type="button" class="btn-outline" id="saveNewPwBtn">저장</button>
+          <span class="status-msg" style="color:#d8b279;" id="pwChangeMsg"></span>
+        </div>
+      `;
+
+      document.getElementById("saveNewPwBtn").addEventListener("click", () => {
+        const nextPw = document.getElementById("newPwInput").value.trim();
+        if (!nextPw) {
+          document.getElementById("pwChangeMsg").textContent = "새 비밀번호를 입력하세요.";
+          return;
+        }
+        currentOwnerPw = nextPw;
+        localStorage.setItem(PW_STORAGE_KEY, currentOwnerPw);
+        document.getElementById("newPwInput").value = "";
+        document.getElementById("pwChangeMsg").textContent = "이 브라우저의 소유자 비밀번호가 변경되었습니다.";
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    renderVault();
+    setInterval(() => {
+      if (!isNewYearReached()) {
+        const cd = document.getElementById("countdownDisplay");
+        if (cd) {
+          cd.textContent = `오픈까지 ${formatRemaining(UNLOCK_AT - Date.now())}`;
+        }
+      } else if (document.getElementById("countdownDisplay")) {
+        renderVault();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
